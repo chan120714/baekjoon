@@ -9,7 +9,7 @@ vector<ll> query;
 
 struct node{
 	ll cnt,sum;
-}tree[MAX*4];
+}tree[33554432];
 
 struct upd{
 	ll ai,val,idx;

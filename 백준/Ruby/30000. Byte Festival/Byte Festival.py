@@ -46,14 +46,34 @@ elif x==3:
                     else:print('#'+' #'[g[i+1][j]<1]+'#',end='')
             print()
 elif x==4:
-    t=[i for i in range(126,31,-1)]
-    for i in t:
-        P(chr(i),end='')
-    def m(l,m,r):
-        i,j,k=l,m+1,l
-        while i<=m and j<=r:
-            if t[i]<=t[j]:
-                pass
+    a=[chr(i) for i in range(126,31,-1)]
+    print(*a,sep='')
+    def f(s,e):
+        if s>=e:return
+        m=s+(e-s+1)//2-1
+        f(s,m)
+        f(m+1,e)
+        if a[e]<a[m]:
+            a[m],a[e]=a[e],a[m]
+            print(*a,sep='')
+        f(s,e-1)
+    f(0,94)
+elif x==5:
+    a=[]
+    for n in range(1,3000000):
+        if n%3<1:
+            a.append("F")
+            a.append("i")
+            a.append("z")
+            a.append("z")
+        if n%5<1:
+            a.append("B");a.append("u");a.append("z");a.append("z")
+        if n%3 and n%5:
+            for i in str(n):a.append(i)
+
+    for i in range(1500):print(*(a[(2*i+1)**2+2*j]for j in range(i+1)))
+    for i in range(1499,-1,-1):print('',*(a[(2*i+1)**2+4*i-2*j]for j in range(i+1)))
+
 elif x==6:
     P('f(x) = 8, g(x) = 2x, h(x) = ?g(x)')
     for i in range(1,30001):P(8,i*2,3*i)
@@ -75,3 +95,40 @@ elif x==6:
         y%=mod
         x=(123*(i**2)+456*i+789)
         P(x%mod,pow(30000,x,mod),y)
+elif x==7:pass
+elif x==8:pass
+else:
+    n=3**7
+    a=[[0 for i in range(n)]for i in range(n)]
+    for i in range(n):
+        for j in range(n):
+            k=i//3
+            p=j//3
+            if k%3==1 and p%3==1:pass
+            elif i%3==1 and j%3==1:pass
+            else:
+                if i//9%3==1 and j//9%3==1:pass
+                elif i//27%3==1 and j//27%3==1:pass
+                elif i//81%3==1 and j//81%3==1:pass
+                elif i//243%3==1 and j//243%3==1:pass
+                elif i//729%3==1 and j//729%3==1:pass
+                else:a[i][j]=1
+    dp=[[0 for i in range(n+1)]for i in range(n+1)]
+
+    for i in range(1,1+n):
+        for j in range(1,n+1):
+            dp[i][j]=dp[i-1][j]+dp[i][j-1]-dp[i-1][j-1]+a[i-1][j-1]
+
+    db=['PR','EF','IX','_S','UM']
+    for i in range(n*2-1):
+        for j in range(n*2-1):
+            x=min(i,2*n-2-i)
+            y=min(j,2*n-2-j)
+
+            v=dp[x+1][y+1]%2
+            if i==n-1 or j==n-1:print(db[4][v],end='')
+            elif i<n-1 and j<n-1:print(db[0][v],end='')
+            elif i<n-1 and j>n-1:print(db[1][v],end='')
+            elif i>n-1 and j<n-1:print(db[2][v],end='')
+            else:print(db[3][v],end='')
+        print()

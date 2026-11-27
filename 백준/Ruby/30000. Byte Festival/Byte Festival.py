@@ -2,20 +2,22 @@ from math import gcd
 from itertools import product
 import zlib,base64
 P=print
-x=int(input())
-if x==0:P('BOJ 30000')
-elif x==1:
+def f0(print=print):
+    print('BOJ 30000')
+    
+def f1(print=print):
     n=989345275647
     while n>1:
-        P(n)
+        print(n)
         if n%2:n*=3;n+=1
         else:n//=2
-    P(1)
-elif x==2:
+    print(1)
+    
+def f2(print=print):
     t=['one','ten','one hundred']
     s='illion'
-    P(*t,sep='\n')
-    for i in t:P(i,'thousand')
+    for i in t:print(i)
+    for i in t:print(i,'thousand')
     k=['','','duo','tre','quattuor','quin','sex','septen','octo','novem']
     p=['dec','vi','tri','quadra','quinqua','sexa','septua','octo','nona']
     for i in range(1,10):k[i]+='millia'
@@ -23,15 +25,16 @@ elif x==2:
     for a in k:
         for x in['','cen','duocen','trecen','quadringen','quingen','sescen','septingen','octingen','nongen']:
             if x=='' and a!='':
-                for j in t:P(j,a+x+'t'+s)
+                for j in t:print(j,a+x+'t'+s)
             elif x!='':
-                for j in t:P(j,a+x+s)        
+                for j in t:print(j,a+x+s)        
             for i in['m','b','tr','quadr','quint','sext','sept','oct','non']:
-                for j in t:P(j,a+x+i+s)
+                for j in t:print(j,a+x+i+s)
             for i in p:
                 for j in['','un','do','tre','quattuor','quin','sex','septen','octo','novem']:
-                    for k in t:P(k,a+x+j+i+s)
-elif x==3:
+                    for k in t:print(k,a+x+j+i+s)
+
+def f3(print=print):
     g=[[1]*1112 for i in range(1112)]
     for i in range(1111):g[i][1]=0;g[1][i]=0;g[i][1111]=0;g[1111][i]=0
     for i in range(1111):
@@ -39,15 +42,15 @@ elif x==3:
             if gcd(i,j)==1:g[i][j]=0
     for i in range(1111):
         for k in range(3):
-            s=''
+            s=[]
             for j in range(1111):
-                if g[i][j]<1:print(' '*3,end='')
+                if g[i][j]<1:s.append(' '*3)
                 else:
-                    if k<1:print('#'+' #'[g[i-1][j]<1]+'#',end='')
-                    elif k<2:print(' #'[g[i][j-1]<1]+' '+' #'[g[i][j+1]<1],end='')
-                    else:print('#'+' #'[g[i+1][j]<1]+'#',end='')
-            print()
-elif x==4:
+                    if k<1:s.append('#'+' #'[g[i-1][j]<1]+'#')
+                    elif k<2:s.append(' #'[g[i][j-1]<1]+' '+' #'[g[i][j+1]<1])
+                    else:s.append('#'+' #'[g[i+1][j]<1]+'#')
+            print(''.join(s))
+def f4(print=print):
     a=[chr(i) for i in range(126,31,-1)]
     print(*a,sep='')
     def f(s,e):
@@ -60,7 +63,8 @@ elif x==4:
             print(*a,sep='')
         f(s,e-1)
     f(0,94)
-elif x==5:
+    
+def f5(print=print):
     a=[]
     for n in range(1,3000000):
         if n%3<1:
@@ -76,29 +80,51 @@ elif x==5:
     for i in range(1500):print(*(a[(2*i+1)**2+2*j]for j in range(i+1)))
     for i in range(1499,-1,-1):print('',*(a[(2*i+1)**2+4*i-2*j]for j in range(i+1)))
 
-elif x==6:
-    P('f(x) = 8, g(x) = 2x, h(x) = ?g(x)')
-    for i in range(1,30001):P(8,i*2,3*i)
-    P('f(x) = f(x-1)+?, g(x) = ?g(x-1)+?g(x-2), h(x) = ?h(x-1)+?h(x-2)+?h(x-3)+?h(x-4)+?h(x-5)+?h(x-6)')
+def f6(print=print):
+    print('f(x) = 8, g(x) = 2x, h(x) = ?g(x)')
+    for i in range(1,30001):print(8,i*2,3*i)
+    print('f(x) = f(x-1)+?, g(x) = ?g(x-1)+?g(x-2), h(x) = ?h(x-1)+?h(x-2)+?h(x-3)+?h(x-4)+?h(x-5)+?h(x-6)')
     f=9099099909999099999
     mod=1000000007
     p=[1,1]
     k=[1,10,100,1000,10000,100000]
     for i in range(30000):
-        P(f,p[i],k[i])
+        print(f,p[i],k[i])
         f+=30000
         f%=mod
         p+=(p[-1]+p[-2])%mod,
         k+=(k[-6]+k[-5]*9+k[-4]*8+k[-3]*2+k[-2]*6+k[-1])%mod,
-    P('f(x) = ?x^2+?x+?, g(x) = ?^f(x), h(x) = ?x^6+?x^5+?x^4+?x^3+?x^2+?x+?')
+    print('f(x) = ?x^2+?x+?, g(x) = ?^f(x), h(x) = ?x^6+?x^5+?x^4+?x^3+?x^2+?x+?')
     mod=73939133
     for i in range(1,30001):
         y=(1*(i**6))+73938466*(i**5)+185292*(i**4)+46497867*(i**3)+66865799*(i**2)+5835641*i+68502405
         y%=mod
         x=(123*(i**2)+456*i+789)
-        P(x%mod,pow(30000,x,mod),y)
-elif x==7:pass
-elif x==8:
+        print(x%mod,pow(30000,x,mod),y)
+        
+def f7(print=print):
+    data=[0]*10
+    for i in range(10):
+        if i==7:continue
+        rows=[]
+        def save(*args,sep=' '):
+            rows.append(sep.join(map(str,args)))
+        funcs[i](save)
+        data[i]=rows
+    q=[tuple(map(int,s.split())) for s in data[6] if s[0].isdigit()]
+    ans=['']*90000
+    for i,c in [(30697,'3'),(30818,'0'),(52419,'0'),(35094,'0'),(64567,'0')]:ans[i]=c
+    def get(i):
+        if ans[i]:return ans[i]
+        f,g,h=q[i]
+        f%=10
+        if f==7:ans[i]=get(h%90000)
+        else:
+            r=data[f][g%len(data[f])]
+            ans[i]=r[h%len(r)]
+        return ans[i]
+    print(''.join(get(i) for i in range(90000)))
+def f8(print=print):
     a = [[' ']*3000 for _ in range(3000)]
     초성 = [
         ['##########', '        ##', '        ##', '        ##', '        ##'],
@@ -279,7 +305,7 @@ elif x==8:
     s=0
 
     def draw():
-        global s
+        nonlocal s
         y=826+s//8*17
         x=s%8*79
 
@@ -322,9 +348,9 @@ elif x==8:
         for j,c in enumerate(b[t*3000:(t+1)*3000].decode()):
             if c!=' ':a[i][j]=c
             
-    for i in a:print(*i,sep='')
+    for i in a:print(''.join(i))
 
-else:
+def f9(print=print):
     n=3**7
     a=[[0 for i in range(n)]for i in range(n)]
     for i in range(n):
@@ -348,14 +374,18 @@ else:
 
     db=['PR','EF','IX','_S','UM']
     for i in range(n*2-1):
+        s=''
         for j in range(n*2-1):
             x=min(i,2*n-2-i)
             y=min(j,2*n-2-j)
 
             v=dp[x+1][y+1]%2
-            if i==n-1 or j==n-1:print(db[4][v],end='')
-            elif i<n-1 and j<n-1:print(db[0][v],end='')
-            elif i<n-1 and j>n-1:print(db[1][v],end='')
-            elif i>n-1 and j<n-1:print(db[2][v],end='')
-            else:print(db[3][v],end='')
-        print()
+            if i==n-1 or j==n-1:s+=db[4][v]
+            elif i<n-1 and j<n-1:s+=db[0][v]
+            elif i<n-1 and j>n-1:s+=db[1][v]
+            elif i>n-1 and j<n-1:s+=db[2][v]
+            else:s+=db[3][v]
+        print(s)
+
+funcs=[f0,f1,f2,f3,f4,f5,f6,f7,f8,f9]
+funcs[int(input())]()

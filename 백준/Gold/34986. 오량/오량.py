@@ -1,8 +1,4 @@
-import math
-M=10**9+7
-for i in' '*int(input()):
- n=int(input());*a,=map(int,input().split());r=1
- if max(a)<2:print(1);continue
- for i in a:
-  r=r*math.comb(n,i)%M;n-=i
- print(r)
+from math import*
+f=factorial
+for s in[*open(0)][2::2]:
+ a=[*map(int,s.split())];d=prod(map(f,a));print((d<2 or f(len(a))//d)%(10**9+7))

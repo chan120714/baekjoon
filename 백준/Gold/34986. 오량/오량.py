@@ -1,4 +1,2 @@
 from math import*
-f=perm
-for s in[*open(0)][2::2]:
- a=[*map(int,s.split())];d=prod(map(f,a));print((d<2or f(len(a))//d)%(10**9+7))
+for s in[*open(0)][2::2]:d=prod(map(perm,map(int,a:=s.split())));print(perm(len(a)*(d>1))//d%(10**9+7))

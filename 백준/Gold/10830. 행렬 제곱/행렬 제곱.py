@@ -1,40 +1,19 @@
-import sys
-input=sys.stdin.readline
-n,m=map(int,input().split())
-w=[list(map(int,input().split())) for i in range(n)]
-for i in range(n):
-    for j in range(n):
-        w[i][j]%=1000
-def pow(n,m,w):
-    if m==1:
-        return w
-    elif m%2==0:
-        x=pow(n,m//2,w)
-        s=[[0 for i in range(n)]for j in range(n)]
-        for i in range(n):
-            for j in range(n):
-                k=0
-                for l in range(n):
-                    k+=x[i][l]*x[l][j]%1000
-                s[i][j]=k%1000
-        return s
-    else:
-        x=pow(n,m//2,w)
-        r=[[0 for i in range(n)]for j in range(n)]
-        s=[[0 for i in range(n)]for j in range(n)]
-        for i in range(n):
-            for j in range(n):
-                k=0
-                for l in range(n):
-                    k+=x[i][l]*x[l][j]%1000
-                r[i][j]=k%1000
-        for i in range(n):
-            for j in range(n):
-                k=0
-                for l in range(n):
-                    k+=w[i][l]*r[l][j]%1000
-                s[i][j]=k%1000
-        return s
-a=pow(n,m,w)
-for i in a:
+mod=1000
+
+def mul(a,b): return [[sum(x*y for x,y in zip(r,c))%mod for c in zip(*b)] for r in a]
+
+def mpow(a,k):
+    n=len(a)
+    r=[[int(i==j) for j in range(n)] for i in range(n)]
+    while k:
+        if k&1:
+            r=mul(r,a)
+        a=mul(a,a)
+        k>>=1
+    return r
+
+n,b=map(int,input().split())
+a=[list(map(int,input().split())) for i in range(n)]
+x=mpow(a,b)
+for i in x:
     print(*i)

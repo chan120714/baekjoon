@@ -1,0 +1,2 @@
+theorem length_singleton {α : Type} (x : α) : List.length [x] = 1 := by
+  rfl

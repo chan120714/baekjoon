@@ -1,0 +1,3 @@
+theorem and_swap (P Q : Prop) : P ∧ Q -> Q ∧ P := by
+  intro f
+  exact And.intro f.right f.left

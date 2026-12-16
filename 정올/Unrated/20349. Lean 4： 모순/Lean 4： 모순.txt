@@ -1,0 +1,4 @@
+theorem contradiction_example (P Q : Prop) : P -> (P -> False) -> Q := by
+  intro f
+  intro h 
+  exact False.elim (h f)

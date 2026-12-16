@@ -1,0 +1,3 @@
+theorem identity_prop (P : Prop) : P -> P := by
+  intro h
+  exact h

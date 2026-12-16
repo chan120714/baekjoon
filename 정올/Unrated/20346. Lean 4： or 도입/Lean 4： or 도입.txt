@@ -1,0 +1,3 @@
+theorem or_left (P Q : Prop) : P -> P ∨ Q := by
+  intro f
+  exact Or.inl f

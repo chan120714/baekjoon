@@ -1,0 +1,2 @@
+theorem exists_even_four : ∃ n : Nat, n + n = 4 := by
+  exact ⟨2, rfl⟩

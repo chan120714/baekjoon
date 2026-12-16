@@ -1,0 +1,5 @@
+theorem compose_imp (P Q R : Prop) : (P -> Q) -> (Q -> R) -> P -> R := by
+  intro f
+  intro h
+  intro p
+  exact h (f p)

@@ -1,0 +1,2 @@
+theorem verify_true : True := by
+  exact True.intro
